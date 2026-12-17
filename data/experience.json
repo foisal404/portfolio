@@ -1,0 +1,44 @@
+{
+  "yearsLabel": "2+ years",
+  "featuredRole": {
+    "company": "FlyNest Global PLC",
+    "companyUrl": "https://www.linkedin.com/company/108077215/",
+    "title": "Junior Software Engineer",
+    "dates": "Sep 2025 – Nov 2026",
+    "arrangement": "Full-time · On-site in Dhaka, Bangladesh",
+    "highlights": [
+      "Worked on a large-scale management system, integrating NestJS APIs into React and Next.js frontend applications.",
+      "Used Swagger to test, document, and understand backend API endpoints for seamless frontend integration.",
+      "Collaborated with backend engineers to optimize data flow, debug integration issues, and enhance overall system performance."
+    ]
+  },
+  "roles": [
+    {
+      "company": "DevsNest",
+      "companyUrl": "https://www.linkedin.com/company/82790887/",
+      "title": "Junior Software Engineer",
+      "dates": "Sep 2025 – Nov 2026",
+      "arrangement": "Full-time · On-site",
+      "skills": "NestJS, Node.js"
+    },
+    {
+      "company": "Logic Matrix LLC",
+      "companyUrl": "https://www.linkedin.com/company/100417289/",
+      "title": "Intern Software Engineer",
+      "dates": "Jan 2025 – Jul 2025",
+      "arrangement": "Full-time · Remote",
+      "highlights": [
+        "Built full-stack web applications using React, Next.js, Node.js, Express, TypeScript, and PostgreSQL.",
+        "Developed RESTful APIs, implemented dynamic UI components, and ensured responsive design."
+      ]
+    },
+    {
+      "company": "SUCCOUR",
+      "companyUrl": "https://www.linkedin.com/company/79509159/",
+      "title": "Software Engineer Intern",
+      "dates": "Jun 2024 – Sep 2024",
+      "arrangement": "Internship · On-site",
+      "skills": "Front-end development"
+    }
+  ]
+}
