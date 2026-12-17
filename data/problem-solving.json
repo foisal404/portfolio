@@ -1,0 +1,48 @@
+{
+  "title": "Problem-Solving & Awards",
+  "affiliation": {
+    "role": "Problem Solver",
+    "organization": "Daffodil International University ACM Lab",
+    "group": "Computer Programming Club"
+  },
+  "platforms": [
+    {
+      "name": "HackerRank",
+      "icon": "hackerrank",
+      "href": "https://www.hackerrank.com/Foisal?hr_r=1",
+      "detail": "JavaScript, Python, C, Java, SQL"
+    },
+    {
+      "name": "LeetCode",
+      "icon": "leetcode",
+      "href": "https://leetcode.com/u/ahmshagor/",
+      "detail": "JavaScript"
+    },
+    {
+      "name": "Beecrowd",
+      "icon": "beecrowd",
+      "href": "https://www.beecrowd.com.br/judge/en/profile/311649",
+      "detail": "130+ problems solved in C"
+    }
+  ],
+  "awards": [
+    {
+      "name": "2019 ICPC Asia Dhaka Regional Preliminary Round",
+      "detail": "Team leader and active participant",
+      "href": "https://icpc.global/ICPCID/PYPLZP30476B",
+      "tooltip": "View the ICPC certificate or contest record"
+    },
+    {
+      "name": "DIU Unlock the Algorithm Programming Contest, Spring 2023",
+      "detail": "Participant"
+    },
+    {
+      "name": "DIU Intra University Programming Contest 2019",
+      "detail": "Participant"
+    },
+    {
+      "name": "DIU Takeoff Programming Contest, Spring 2019",
+      "detail": "Participant"
+    }
+  ]
+}
