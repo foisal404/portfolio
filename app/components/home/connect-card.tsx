@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function ConnectCard() {
   return (
-    <section className="card connect">
+    <section id="contact" className="card connect">
       <h2 className="label muted">Connect</h2>
       <div className="socials">
         <a className="tile" href="https://github.com/foisal404" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">

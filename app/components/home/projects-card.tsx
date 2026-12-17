@@ -2,7 +2,7 @@ import { Arrow, CardLink } from "./card-link";
 
 export default function ProjectsCard() {
   return (
-    <CardLink href="/projects" className="projects">
+    <CardLink href="/projects" className="projects" id="projects">
       <div className="row">
         <span className="label">ERP · Fintech · Cloud</span>
         <span className="pill label"> 4+ shipped</span>

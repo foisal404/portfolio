@@ -4,12 +4,13 @@ import type { ReactNode } from "react";
 type CardLinkProps = {
   href: LinkProps["href"];
   className: string;
+  id?: string;
   children: ReactNode;
 };
 
-export function CardLink({ href, className, children }: CardLinkProps) {
+export function CardLink({ href, className, id, children }: CardLinkProps) {
   return (
-    <Link href={href} className={"card " + className + " linked"}>
+    <Link href={href} id={id} className={"card " + className + " linked"}>
       {children}
     </Link>
   );

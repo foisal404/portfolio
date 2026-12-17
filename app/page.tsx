@@ -10,7 +10,7 @@ import BlogCard from "./components/home/blog-card";
 
 export default function Home() {
   return (
-    <main className="frame bento">
+    <main id="home" className="frame bento">
       <IntroCard />
       <ProjectsCard />
       <ConnectCard />
