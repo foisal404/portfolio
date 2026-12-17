@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "heading": "Connect",
+    "contactLabel": "Contact",
+    "links": {
+      "github": {
+        "label": "GitHub",
+        "href": "https://github.com/foisal404"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/ahmshagor/"
+      },
+      "cv": {
+        "label": "View CV",
+        "href": "https://drive.google.com/file/d/1g9SathrXGI7yeUMH-dPY3FHMgNeg8I3b/view?usp=sharing"
+      }
+    },
+    "booking": {
+      "label": "Book a Call",
+      "href": "https://cal.com/foisal-ahmmed-shagor-bvpooz/30min?overlayCalendar=true",
+      "subject": "Book a call"
+    },
+    "form": {
+      "heading": "Send a message",
+      "closeLabel": "Close",
+      "submitLabel": "Send message",
+      "pendingLabel": "Sending…",
+      "fields": {
+        "name": {
+          "label": "Name",
+          "maxLength": 100
+        },
+        "email": {
+          "label": "Your email",
+          "maxLength": 254
+        },
+        "subject": {
+          "label": "Subject",
+          "maxLength": 150
+        },
+        "message": {
+          "label": "Message",
+          "maxLength": 3000,
+          "rows": 5
+        }
+      },
+      "messages": {
+        "invalid": "Please enter your name, a valid email, a subject, and a message.",
+        "unavailable": "Email is currently unavailable. Please try again later.",
+        "success": "Your message was sent.",
+        "failure": "Your message could not be sent. Please try again."
+      }
+    }
+  },
+  "delivery": {
+    "recipient": "foisalahmmed2@gmail.com",
+    "senderName": "Portfolio contact",
+    "nameLabel": "Name",
+    "emailLabel": "Email"
+  }
+}

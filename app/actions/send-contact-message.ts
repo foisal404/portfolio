@@ -1,8 +1,10 @@
 "use server";
 
 import nodemailer from "nodemailer";
+import contactData from "../../data/contact.json";
 
-const recipient = "foisalahmmed2@gmail.com";
+const { recipient, senderName, nameLabel, emailLabel } = contactData.delivery;
+const { fields, messages } = contactData.ui.form;
 
 export type ContactResult = { ok: boolean; message: string };
 
@@ -17,15 +19,15 @@ export async function sendContactMessage(formData: FormData): Promise<ContactRes
   const subject = readField(formData, "subject");
   const message = readField(formData, "message");
 
-  if (!name || name.length > 100 || !subject || subject.length > 150 || /[\r\n]/.test(subject)
-    || !message || message.length > 3000 || email.length > 254 || !/^[^\s@<>(),;]+@[^\s@<>(),;]+\.[^\s@<>(),;]+$/.test(email)) {
-    return { ok: false, message: "Please enter your name, a valid email, a subject, and a message." };
+  if (!name || name.length > fields.name.maxLength || !subject || subject.length > fields.subject.maxLength || /[\r\n]/.test(subject)
+    || !message || message.length > fields.message.maxLength || email.length > fields.email.maxLength || !/^[^\s@<>(),;]+@[^\s@<>(),;]+\.[^\s@<>(),;]+$/.test(email)) {
+    return { ok: false, message: messages.invalid };
   }
 
   const user = process.env.GMAIL_SMTP_USER?.trim();
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "");
   if (!user || !pass) {
-    return { ok: false, message: "Email is currently unavailable. Please try again later." };
+    return { ok: false, message: messages.unavailable };
   }
 
   const transport = nodemailer.createTransport({
@@ -38,18 +40,18 @@ export async function sendContactMessage(formData: FormData): Promise<ContactRes
 
   try {
     const delivery = await transport.sendMail({
-      from: { name: "Portfolio contact", address: user },
+      from: { name: senderName, address: user },
       to: recipient,
       replyTo: { address: email, name: "" },
       subject,
-      text: ["Name: " + name, "Email: " + email, "", message].join("\n"),
+      text: [nameLabel + ": " + name, emailLabel + ": " + email, "", message].join("\n"),
     });
     if (delivery.accepted.includes(recipient)) {
-      return { ok: true, message: "Your message was sent." };
+      return { ok: true, message: messages.success };
     }
   } catch {
-    return { ok: false, message: "Your message could not be sent. Please try again." };
+    return { ok: false, message: messages.failure };
   }
 
-  return { ok: false, message: "Your message could not be sent. Please try again." };
+  return { ok: false, message: messages.failure };
 }

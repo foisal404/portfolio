@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, type ReactNode } from "react";
+import CloseIcon from "../close-icon";
 
 export default function TechnologyMore({ children }: { children: ReactNode }) {
   const headingId = useId();
@@ -34,7 +35,9 @@ export default function TechnologyMore({ children }: { children: ReactNode }) {
         <div className="row technology-dialog-header">
           <h2 id={headingId} className="card-title">All skills</h2>
           <form method="dialog">
-            <button type="submit" className="tile technology-dialog-close">Close</button>
+            <button type="submit" className="tile technology-dialog-close" aria-label="Close" title="Close">
+              <CloseIcon />
+            </button>
           </form>
         </div>
         <div className="technology-dialog-content" role="region" aria-label="Skills list" tabIndex={0}>

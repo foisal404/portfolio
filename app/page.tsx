@@ -1,3 +1,4 @@
+import contactData from "../data/contact.json";
 import IntroCard from "./components/home/intro-card";
 import ProjectsCard from "./components/home/projects-card";
 import ConnectCard from "./components/home/connect-card";
@@ -13,7 +14,7 @@ export default function Home() {
     <main id="home" className="frame bento">
       <IntroCard />
       <ProjectsCard />
-      <ConnectCard />
+      <ConnectCard content={contactData.ui} />
       <PortraitCard />
       <AboutCard />
       <ExperienceCard />

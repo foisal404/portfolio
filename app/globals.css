@@ -187,7 +187,7 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   outline: 2px solid var(--border-hover);
   outline-offset: -2px;
 }
-.technology-dialog-close { padding-inline: 12px; }
+.technology-dialog-close, .contact-close { flex: 0 0 auto; padding: 0; width: 42px; }
 
 @media (max-width: 419px) {
   .technologies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -209,7 +209,7 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .book svg, .socials svg { height: 16px; width: 16px; }
 
 .contact-trigger, .contact-close, .contact-submit { cursor: pointer; font-family: inherit; }
-.contact-close { color: var(--text); padding-inline: 12px; }
+.contact-close { color: var(--text); }
 .contact-trigger:hover, .contact-close:hover { border-color: var(--label-text); }
 .contact-trigger:focus-visible, .contact-close:focus-visible, .contact-submit:focus-visible {
   outline: 2px solid var(--text);
