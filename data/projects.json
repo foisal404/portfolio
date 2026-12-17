@@ -1,0 +1,132 @@
+[
+  {
+    "id": "eduayna-erp",
+    "name": "Eduayna ERP System",
+    "category": "Education ERP",
+    "technologies": [
+      "React",
+      "Tailwind CSS",
+      "NestJS API Integration"
+    ],
+    "highlights": [
+      "Contributed to a large-scale ERP platform for student and academic management.",
+      "Integrated NestJS APIs into the frontend and implemented separate dashboards for administrators and students."
+    ],
+    "links": [
+      {
+        "label": "Live site",
+        "href": "https://eduayna.com/"
+      },
+      {
+        "label": "Admin login",
+        "href": "https://erp.eduayna.com/login"
+      },
+      {
+        "label": "Student login",
+        "href": "https://erp.eduayna.com/student/login"
+      }
+    ]
+  },
+  {
+    "id": "ayna-epay",
+    "name": "Ayna ePay",
+    "category": "Payments",
+    "technologies": [
+      "Next.js",
+      "Tailwind CSS",
+      "REST API Integration"
+    ],
+    "highlights": [
+      "Developed responsive admissions workflows with form validation to catch input errors before submission.",
+      "Connected the frontend to REST APIs for submitting admissions data and handling backend responses."
+    ],
+    "links": [
+      {
+        "label": "Live site",
+        "href": "https://aynaepay.com/"
+      }
+    ]
+  },
+  {
+    "id": "eduayna-admission",
+    "name": "Eduayna Admission Portal",
+    "category": "Admissions and payments",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "REST API Integration"
+    ],
+    "highlights": [
+      "Built responsive payment screens for admission fees, student fees, and internet bills.",
+      "Integrated JanataPay, SonaliPay, Islami Bank, bKash, Nagad, and Rocket to give users multiple ways to pay online."
+    ],
+    "links": [
+      {
+        "label": "Live site",
+        "href": "https://admission.eduayna.com/"
+      }
+    ]
+  },
+  {
+    "id": "service-hero",
+    "name": "Service Hero",
+    "category": "Service platform",
+    "technologies": [
+      "React",
+      "Tailwind CSS",
+      "Express",
+      "MongoDB",
+      "Stripe",
+      "Firebase"
+    ],
+    "highlights": [
+      "Built a full-stack service platform with a React and Tailwind CSS frontend backed by Express and MongoDB.",
+      "Integrated Stripe payments and deployed the frontend to Firebase Hosting."
+    ],
+    "links": [
+      {
+        "label": "Live site",
+        "href": "https://service-heroo.web.app/"
+      },
+      {
+        "label": "GitHub client",
+        "href": "https://github.com/foisal404/service-boss-client"
+      },
+      {
+        "label": "GitHub server",
+        "href": "https://github.com/foisal404/service-boss-server"
+      }
+    ]
+  },
+  {
+    "id": "edge-campus",
+    "name": "EDGE Campus",
+    "category": "Online summer camp",
+    "technologies": [
+      "React",
+      "Tailwind CSS",
+      "Express",
+      "MongoDB",
+      "Firebase"
+    ],
+    "highlights": [
+      "Built a full-stack web application for an online summer camp with React and Tailwind CSS.",
+      "Connected the frontend to an Express backend and MongoDB, and deployed the client to Firebase Hosting."
+    ],
+    "links": [
+      {
+        "label": "Live site",
+        "href": "https://edge-campus.web.app/"
+      },
+      {
+        "label": "GitHub client",
+        "href": "https://github.com/foisal404/edgecampus-summercamp-client"
+      },
+      {
+        "label": "GitHub server",
+        "href": "https://github.com/foisal404/edgecampus-summercamp-server"
+      }
+    ]
+  }
+]

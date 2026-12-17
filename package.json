@@ -9,12 +9,14 @@
   },
   "dependencies": {
     "next": "^16.0.0",
+    "nodemailer": "^10.6.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "simple-icons": "^16.41.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3"

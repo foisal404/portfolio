@@ -9,7 +9,9 @@
     "highlights": [
       "Worked on a large-scale management system, integrating NestJS APIs into React and Next.js frontend applications.",
       "Used Swagger to test, document, and understand backend API endpoints for seamless frontend integration.",
-      "Collaborated with backend engineers to optimize data flow, debug integration issues, and enhance overall system performance."
+      "Collaborated with backend engineers to optimize data flow, debug integration issues, and enhance overall system performance.",
+      "Contributed to developing and integrating bank payment gateways, including JanataPay, SonaliPay, and Islamic Bank, and mobile payment services such as bKash, Nagad, and Rocket.",
+      "Helped integrate payments into a school management platform so students could pay admission fees, tuition, and other charges online."
     ]
   },
   "roles": [

@@ -160,7 +160,7 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   outline-offset: 2px;
 }
 
-.technology-dialog {
+.technology-dialog, .contact-dialog {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
@@ -170,8 +170,8 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   padding: clamp(16px, 4vw, 28px);
   width: min(520px, calc(100% - 32px));
 }
-.technology-dialog::backdrop { background: rgb(0 0 0 / 75%); }
-.technology-dialog[open] {
+.technology-dialog::backdrop, .contact-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+.technology-dialog[open], .contact-dialog[open] {
   display: grid;
   gap: 16px;
   grid-template-rows: auto minmax(0, 1fr);
@@ -208,6 +208,44 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .book:hover { background: var(--action-hover); }
 .book svg, .socials svg { height: 16px; width: 16px; }
 
+.contact-trigger, .contact-close, .contact-submit { cursor: pointer; font-family: inherit; }
+.contact-close { color: var(--text); padding-inline: 12px; }
+.contact-trigger:hover, .contact-close:hover { border-color: var(--label-text); }
+.contact-trigger:focus-visible, .contact-close:focus-visible, .contact-submit:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+button.book { border: 0; }
+.contact-submit:disabled { cursor: wait; opacity: 0.7; }
+.contact-dialog { max-height: calc(100dvh - 24px); overflow-y: auto; }
+.contact-dialog[open] { grid-template-rows: auto auto; }
+.contact-form { display: grid; gap: 12px; padding: 3px; }
+.contact-form-row { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact-form label { display: grid; gap: 4px; }
+.contact-form input, .contact-form textarea {
+  background: var(--tile);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  min-height: 42px;
+  padding: 8px 10px;
+  width: 100%;
+}
+.contact-form textarea { height: 120px; overflow-y: auto; resize: none; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--label-text); }
+.contact-result { color: var(--heading-text); }
+
+@media (max-height: 520px) {
+  .contact-dialog { padding: 12px; }
+  .contact-dialog[open], .contact-form { gap: 8px; }
+  .contact-form input { min-height: 36px; padding-block: 6px; }
+  .contact-close, .contact-submit { min-height: 36px; }
+  .contact-form textarea { height: clamp(60px, calc(100dvh - 280px), 120px); }
+}
+
+
 .portrait {
   min-height: clamp(200px, 65vw, 420px);
   overflow: hidden;
@@ -242,6 +280,9 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 }
 .detail p { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .detail-content { display: grid; gap: 12px; }
+.about-detail-section { display: grid; gap: 6px; margin-top: 12px; }
+.about-detail-section strong { color: var(--heading-text); }
+.about-skills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
 .back-home-link { align-items: center; display: inline-flex; gap: 8px; min-height: 44px; }
 .detail-back { justify-self: start; }
 .detail-back:hover { text-decoration: underline; }
@@ -343,10 +384,18 @@ body:has(> .problem-page) { padding: 0; }
   }
 }
 
-.detail-experience { max-width: 880px; }
+body:has(> .detail-experience) { padding: 0; }
 
-.experience-list { display: grid; gap: 14px; list-style: none; padding: 0; }
-.experience-entry {
+@media (max-width: 767px) {
+  body:has(> .detail-experience):has(> .mobile-nav) {
+    padding-block-end: calc(80px + var(--mobile-nav-bottom));
+  }
+}
+
+.detail-experience { border-radius: 0; max-width: none; }
+
+.experience-list, .project-list { display: grid; gap: 14px; list-style: none; padding: 0; }
+.experience-entry, .project-entry {
   background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -355,7 +404,7 @@ body:has(> .problem-page) { padding: 0; }
   min-width: 0;
   padding: clamp(16px, 4vw, 24px);
 }
-.experience-entry-heading {
+.experience-entry-heading, .project-entry-heading {
   align-items: flex-start;
   display: flex;
   flex-wrap: wrap;
@@ -364,7 +413,7 @@ body:has(> .problem-page) { padding: 0; }
 }
 .experience-company { color: var(--label-text); display: inline-block; margin-top: 4px; }
 .experience-company:hover { text-decoration: underline; }
-.experience-highlights {
+.experience-highlights, .project-highlights {
   color: var(--text);
   display: grid;
   font-size: 14px;
@@ -372,6 +421,34 @@ body:has(> .problem-page) { padding: 0; }
   line-height: 1.6;
   padding-inline-start: 18px;
 }
+
+.detail-projects {
+  --projects-gutter: clamp(18px, 4vw, 40px);
+  align-content: start;
+  border: 0;
+  border-radius: 0;
+  max-width: none;
+  min-height: 100dvh;
+  padding-block: max(var(--projects-gutter), env(safe-area-inset-top)) var(--projects-gutter);
+  padding-inline: max(var(--projects-gutter), env(safe-area-inset-left))
+    max(var(--projects-gutter), env(safe-area-inset-right));
+}
+
+.project-title { font-size: clamp(18px, 3vw, 23px); line-height: 1.25; }
+.project-entry-heading > div:first-child { display: grid; gap: 3px; }
+.project-links, .project-technologies { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-link {
+  align-items: center;
+  color: var(--label-text);
+  display: inline-flex;
+  flex-direction: row;
+  font-weight: 500;
+  gap: 6px;
+  min-height: 44px;
+  padding: 7px 10px;
+}
+.project-technologies { list-style: none; padding: 0; }
+.project-technology { color: var(--label-text); font-size: 12px; max-width: 100%; }
 
 body:has(> .not-found) {
   background: radial-gradient(ellipse at top, var(--surface-hover), var(--surface) 75%);
@@ -447,7 +524,7 @@ body:has(> .not-found) {
     box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
     display: grid;
     gap: 2px;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     left: max(12px, env(safe-area-inset-left));
     padding: 5px;
     position: fixed;
@@ -478,4 +555,10 @@ body:has(> .not-found) {
     font-weight: 600;
   }
   .mobile-nav-tab:focus-visible { outline-offset: -2px; }
+}
+
+body:has(> .detail-projects) { padding: 0; }
+
+@media (max-width: 767px) {
+  .detail-projects { padding-block-end: calc(80px + var(--mobile-nav-bottom)); }
 }

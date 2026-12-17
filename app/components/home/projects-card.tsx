@@ -11,7 +11,7 @@ export default function ProjectsCard() {
         <h2 className="display">Projects</h2>
         <p>Production web, mobile &amp; cloud systems built for scale.</p>
       </div>
-      <div className="row"><span>Explore case studies</span><Arrow className="circle" /></div>
+      <div className="row"><span>Explore</span><Arrow className="circle" /></div>
     </CardLink>
   );
 }

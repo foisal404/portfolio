@@ -37,7 +37,7 @@ type Technology = Pick<SimpleIcon, "slug" | "title" | "path"> & {
   outline?: boolean;
 };
 
-const technologies: Technology[] = [
+export const technologies: readonly Technology[] = [
   siTypescript,
   siNextdotjs,
   siNodedotjs,
