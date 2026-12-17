@@ -30,7 +30,9 @@ npm start
 | Technology tiles and the full skills list | [`technology-card.tsx`](app/components/home/technology-card.tsx) |
 | Social links and booking button | [`connect-card.tsx`](app/components/home/connect-card.tsx) |
 | Portrait and image settings | [`portrait-card.tsx`](app/components/home/portrait-card.tsx) and [`public/assets`](public/assets) |
-| Projects, About, Experience, Certificates, Blog, and Contact pages | [`app/[section]/page.tsx`](app/%5Bsection%5D/page.tsx) |
+| Projects, About, Experience, Problem-Solving & Awards, Blog, and Contact pages | [`app/[section]/page.tsx`](app/%5Bsection%5D/page.tsx) |
+| 404 page text and Home link | [`data/not-found.json`](data/not-found.json) |
+| Coding platform links and awards | [`data/problem-solving.json`](data/problem-solving.json) |
 | Colors, hover styles, and responsive layout | [`app/globals.css`](app/globals.css) |
 
 The Technology Stack card uses the order in `technology-card.tsx` for its preview. When there are at least eight skills, the card shows the first seven and a **More** tile that opens the full list.

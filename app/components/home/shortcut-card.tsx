@@ -1,6 +1,6 @@
 import { Arrow, CardLink } from "./card-link";
 
-type ShortcutCardProps = { slug: "certificates" | "blog"; title: string };
+type ShortcutCardProps = { slug: "problem-solving" | "blog"; title: string };
 
 export default function ShortcutCard({ slug, title }: ShortcutCardProps) {
   return (

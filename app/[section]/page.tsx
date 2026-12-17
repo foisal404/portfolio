@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { notFound, permanentRedirect } from "next/navigation";
+import problemSolving from "../../data/problem-solving.json";
+import BackToHomeLink from "../components/back-to-home-link";
+import ExperienceList from "../components/experience-list";
+import ProblemSolving from "../components/problem-solving";
 
 type SectionPageProps = PageProps<"/[section]">;
 
-const sections = new Map(Object.entries({
+type Section = { title: string; content: ReactNode; standalone?: boolean };
+
+const sections = new Map<string, Section>(Object.entries({
   projects: {
     title: "Projects",
     content: (
@@ -25,17 +31,12 @@ const sections = new Map(Object.entries({
   },
   experience: {
     title: "Experience",
-    content: (
-      <>
-        <h2 className="card-title">Junior Software Engineer</h2>
-        <p>Flynest Global PLC</p>
-        <p>Sep 2025 – Oct 2026</p>
-      </>
-    ),
+    content: <ExperienceList />,
   },
-  certificates: {
-    title: "Certificates",
-    content: <p>No certificates have been published yet.</p>,
+  "problem-solving": {
+    title: problemSolving.title,
+    content: <ProblemSolving />,
+    standalone: true,
   },
   blog: {
     title: "Blog",
@@ -55,7 +56,7 @@ const sections = new Map(Object.entries({
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Array.from(sections.keys(), (section) => ({ section }));
+  return [...sections.keys(), "certificates"].map((section) => ({ section }));
 }
 
 export async function generateMetadata({ params }: SectionPageProps): Promise<Metadata> {
@@ -65,13 +66,16 @@ export async function generateMetadata({ params }: SectionPageProps): Promise<Me
 
 export default async function SectionPage({ params }: SectionPageProps) {
   const { section } = await params;
+  if (section === "certificates") permanentRedirect("/problem-solving");
+
   const page = sections.get(section);
 
   if (!page) notFound();
+  if (page.standalone) return page.content;
 
   return (
-    <main className="frame detail">
-      <Link href="/" className="detail-back">← Portfolio</Link>
+    <main className={section === "experience" ? "frame detail detail-experience" : "frame detail"}>
+      <BackToHomeLink className="detail-back" />
       <h1 className="display">{page.title}</h1>
       <div className="detail-content">{page.content}</div>
     </main>

@@ -5,7 +5,7 @@ import PortraitCard from "./components/home/portrait-card";
 import AboutCard from "./components/home/about-card";
 import ExperienceCard from "./components/home/experience-card";
 import TechnologyCard from "./components/home/technology-card";
-import CertificatesCard from "./components/home/certificates-card";
+import ProblemSolvingCard from "./components/home/problem-solving-card";
 import BlogCard from "./components/home/blog-card";
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
       <AboutCard />
       <ExperienceCard />
       <TechnologyCard />
-      <CertificatesCard />
+      <ProblemSolvingCard />
       <BlogCard />
     </main>
   );
