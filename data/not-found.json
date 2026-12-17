@@ -1,0 +1,9 @@
+{
+  "code": "404",
+  "title": "Page not found",
+  "description": "The page may have moved or the link may be incorrect.",
+  "homeLink": {
+    "href": "/",
+    "label": "Back to Home"
+  }
+}
