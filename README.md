@@ -25,7 +25,8 @@ npm start
 | Content | Where to edit |
 | --- | --- |
 | Homepage layout and card order | [`app/page.tsx`](app/page.tsx) |
-| Intro, project summary, and experience | [`app/components/home`](app/components/home) |
+| Intro and project summary | [`app/components/home`](app/components/home) |
+| Work history, featured role, and years-of-experience badge | [`data/experience.json`](data/experience.json) |
 | Technology tiles and the full skills list | [`technology-card.tsx`](app/components/home/technology-card.tsx) |
 | Social links and booking button | [`connect-card.tsx`](app/components/home/connect-card.tsx) |
 | Portrait and image settings | [`portrait-card.tsx`](app/components/home/portrait-card.tsx) and [`public/assets`](public/assets) |
