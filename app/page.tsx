@@ -11,13 +11,13 @@ import BlogCard from "./components/home/blog-card";
 
 export default function Home() {
   return (
-    <main id="home" className="frame bento">
+    <main id="home" className="bento">
       <IntroCard />
-      <ProjectsCard />
-      <ConnectCard content={contactData.ui} />
       <PortraitCard />
+      <ConnectCard content={contactData.ui} />
       <AboutCard />
       <ExperienceCard />
+      <ProjectsCard />
       <TechnologyCard />
       <ProblemSolvingCard />
       <BlogCard />

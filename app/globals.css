@@ -52,7 +52,33 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   width: 100%;
 }
 
-.bento { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.bento {
+  display: grid;
+  gap: clamp(12px, 1.4vw, 20px);
+  grid-template-areas:
+    "intro intro"
+    "portrait portrait"
+    "connect connect"
+    "about about"
+    "experience experience"
+    "projects projects"
+    "stack stack"
+    "awards blog";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.bento > .intro { grid-area: intro; }
+.bento > .portrait { grid-area: portrait; }
+.bento > .projects { grid-area: projects; }
+.bento > .about { grid-area: about; }
+.bento > .experience { grid-area: experience; }
+.bento > .connect { grid-area: connect; }
+.bento > .stack { grid-area: stack; }
+.bento > .problem-solving { grid-area: awards; }
+.bento > .blog { grid-area: blog; }
+
+body:has(> .bento) { align-items: flex-start; }
 
 .card {
   background: var(--surface);
@@ -247,7 +273,7 @@ button.book { border: 0; }
 
 
 .portrait {
-  min-height: clamp(200px, 65vw, 420px);
+  min-height: clamp(160px, 44vw, 230px);
   overflow: hidden;
   padding: 0;
   position: relative;
@@ -482,22 +508,42 @@ body:has(> .not-found) {
   width: 1px;
 }
 
+@media (max-width: 767px) {
+  .bento > .shortcut { min-height: 124px; padding: 14px 10px; }
+  .bento > .shortcut h2 { font-size: 16px; line-height: 22px; }
+  .bento > .shortcut .arrow { position: static; }
+}
+
 @media (min-width: 768px) {
   body { padding: 24px; }
-  .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .intro, .experience, .stack { grid-column: span 6; }
-  .projects, .connect, .shortcut { grid-column: span 3; }
-  .portrait { grid-column: span 2; min-height: 200px; }
-  .about { grid-column: span 4; }
+
+  .bento {
+    grid-template-areas:
+      "intro intro intro intro portrait portrait"
+      "connect connect connect about about about"
+      "experience experience experience projects projects projects"
+      "stack stack stack stack stack stack"
+      "awards awards awards blog blog blog";
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .bento > .portrait { min-height: 185px; }
   .display { font-size: 28px; letter-spacing: -0.5px; line-height: 34px; }
 }
 
 @media (min-width: 1024px) {
-  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .intro, .about { grid-column: span 5; }
-  .projects, .experience { grid-column: span 4; }
-  .connect, .portrait, .shortcut { grid-column: span 3; }
-  .stack { grid-column: span 6; }
+  .bento {
+    grid-template-areas:
+      "intro intro portrait connect"
+      "about experience experience projects"
+      "stack stack awards blog";
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: minmax(210px, 1.15fr) minmax(175px, 1fr) minmax(220px, 1fr);
+    min-height: calc(100svh - 48px);
+  }
+
+  .bento > .portrait { min-height: 0; }
+  .bento > .intro .display { font-size: clamp(32px, 3vw, 54px); line-height: 1.08; }
 }
 
 @media (prefers-reduced-motion: reduce) {

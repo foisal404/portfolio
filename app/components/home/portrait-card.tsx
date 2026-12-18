@@ -9,7 +9,7 @@ export default function PortraitCard() {
         alt="Portrait of Foisal Ahmmed Shagor"
         fill
         draggable={false}
-        sizes="(min-width: 1208px) 273px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"
+        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, calc(100vw - 24px)"
       />
     </figure>
   );
